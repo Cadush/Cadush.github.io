@@ -165,7 +165,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
 /* Timeline */
 .timeline {
   position: relative; margin-top: 56px;
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
   padding-top: 36px;
 }
 .timeline::before {
