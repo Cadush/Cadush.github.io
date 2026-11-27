@@ -2,285 +2,302 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Carlos Santos - Analista de Segurança da Informação | Pentest | AppSec | Cloud Security | SIEM/SOAR | Engenharia Reversa | TryHackMe"/>
-  <title>Carlos Santos | Cyber Security</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0d1117;
-      --text: #c9d1d9;
-      --neon: #0f0;
-      --accent: #58a6ff;
-      --dark: #161b22;
-      --border: #30363d;
-    }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Roboto Mono', monospace;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-    canvas { position: fixed; top:0; left:0; z-index:-1; opacity:0.15; }
-    .scan-line {
-      position: fixed; top:0; left:0; width:100%; height:3px;
-      background: linear-gradient(90deg, transparent, var(--neon), transparent);
-      animation: scan 4s linear infinite;
-      pointer-events: none; z-index: 10;
-    }
-    @keyframes scan { 0% { transform: translateY(-100px); } 100% { transform: translateY(100vh); } }
-    .terminal {
-      max-width: 1000px;
-      margin: 20px auto;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 0 30px rgba(0,255,0,0.2);
-      animation: boot 1s ease-out;
-      position: relative;
-    }
-    @keyframes boot { from { opacity:0; transform:scale(0.95); } to { opacity:1; transform:scale(1); } }
-    .header {
-      background: var(--dark);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-    }
-    .dots { display: flex; gap: 10px; }
-    .dot { width:12px; height:12px; border-radius:50%; }
-    .dot.red { background:#ff5f56; }
-    .dot.yellow { background:#ffbd2e; }
-    .dot.green { background:#27c93f; }
-    .title { color:var(--accent); font-family:'Orbitron', sans-serif; font-size:0.9rem; }
-    .lang-switch {
-      background: var(--dark);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.8rem;
-      color: var(--neon);
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-    .lang-switch:hover { background: var(--neon); color: var(--bg); }
-    .content { padding:30px; }
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 2.2rem;
-      color: var(--neon);
-      text-align: center;
-      margin-bottom: 30px;
-    }
-    h2 {
-      font-size: 1.6rem;
-      color: var(--neon);
-      margin: 35px 0 15px;
-      position: relative;
-      padding-bottom: 8px;
-    }
-    h2::after {
-      content:''; position:absolute; bottom:0; left:0;
-      width:60px; height:3px; background:var(--neon); border-radius:2px;
-    }
-    .glitch { animation: glitch 2s infinite; }
-    @keyframes glitch {
-      0%,100% { text-shadow: 0 0 5px var(--neon); }
-      20% { text-shadow: 2px 0 #f0f, -2px 0 #0ff; }
-      40% { text-shadow: -2px 0 #f0f, 2px 0 #0ff; }
-    }
-    ul { margin:12px 0; padding-left:22px; }
-    li { margin:6px 0; }
-    a { color:var(--accent); text-decoration:none; }
-    a:hover { color:#79c0ff; text-decoration:underline; }
-    .badges {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
-      margin: 20px 0;
-    }
-    .badges img {
-      height: 34px;
-      transition: all 0.3s;
-      filter: drop-shadow(0 0 5px rgba(0,255,0,0.3));
-    }
-    .badges img:hover {
-      transform: scale(1.15) rotate(3deg);
-      animation: badge-glitch 0.4s;
-      filter: hue-rotate(90deg) drop-shadow(0 0 10px var(--neon));
-    }
-    @keyframes badge-glitch {
-      0%,100% { transform: translate(0); }
-      20% { transform: translate(-3px, 3px); }
-      40% { transform: translate(3px, -3px); }
-      60% { transform: translate(-3px, -3px); }
-      80% { transform: translate(3px, 3px); }
-    }
-    .typing {
-      overflow: hidden;
-      border-right: 2px solid var(--neon);
-      white-space: nowrap;
-      width: 0;
-      animation: typing 2.5s steps(40) forwards, blink 0.7s infinite;
-    }
-    @keyframes typing { from { width:0; } to { width:100%; } }
-    @keyframes blink { 50% { border-color:transparent; } }
-    .terminal-input {
-      margin-top: 40px;
-      font-family: 'Courier New', monospace;
-      color: var(--neon);
-    }
-    #cursor { animation: blink 1s infinite; }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #8b949e;
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
-    .project-item {
-      background: var(--dark);
-      padding: 16px;
-      border-radius: 8px;
-      margin: 12px 0;
-      border: 1px solid var(--border);
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-item:hover {
-      border-color: var(--neon);
-      box-shadow: 0 0 15px rgba(0,255,0,0.3);
-      transform: translateY(-2px);
-    }
-    .project-item a {
-      font-weight: bold;
-      color: var(--neon);
-    }
-    .project-item a:hover {
-      color: #0f0;
-      text-shadow: 0 0 8px var(--neon);
-    }
-    .project-badge {
-      display: inline-block;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
-    /* === MOBILE RESPONSIVE === */
-    @media (max-width: 600px) {
-      .terminal { margin: 0; border-radius: 0; border-left: none; border-right: none; }
-      .content { padding: 16px; }
-      h1 { font-size: 1.4rem; margin-bottom: 20px; }
-      h2 { font-size: 1.2rem; }
-      .title { font-size: 0.75rem; }
-      .lang-switch { font-size: 0.7rem; padding: 3px 6px; }
-      .badges { gap: 8px; }
-      .badges img { height: 28px; }
-      .project-item { padding: 12px; }
-      .project-item img.project-badge { height: 22px; }
-      /* disable typing animation on mobile — causes overflow issues */
-      .typing {
-        white-space: normal;
-        overflow: visible;
-        width: auto;
-        border-right: none;
-        animation: none;
-      }
-      /* skills columns: single column on mobile */
-      div[style*="columns:2"] {
-        columns: 1 !important;
-      }
-      /* tryhackme badge full width */
-      #tryhackme-img { max-width: 100% !important; }
-      /* terminal input: smaller font */
-      .terminal-input { font-size: 0.85rem; margin-top: 24px; }
-      footer { font-size: 0.8rem; padding: 14px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Carlos Eduardo Santos — Analista de Segurança da Informação. Pentest, AppSec, Cloud Security, SIEM/SOAR, Zero Trust e automação de segurança." />
+  <meta name="theme-color" content="#0b1016" />
+  <title>Carlos Eduardo Santos | Segurança da Informação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="matrix"></canvas>
-  <div class="scan-line"></div>
-  <div class="terminal">
-    <div class="header">
-      <div class="dots">
-        <div class="dot red"></div>
-        <div class="dot yellow"></div>
-        <div class="dot green"></div>
-      </div>
-      <div class="title">root@cadush:~$</div>
-      <div class="lang-switch" id="langSwitch">EN</div>
-    </div>
-    <div class="content">
-      <h1 class="typing glitch" data-text="Carlos Santos">Carlos Santos</h1>
 
-      <!-- About Me -->
-      <section>
-        <h2 class="glitch" data-text="Sobre Mim" data-en="About Me">Sobre Mim</h2>
-        <div style="max-width:680px; margin:0 auto; text-align:center;">
-          <p class="typing"
-             data-text="Olá! Eu sou &lt;strong&gt;Carlos Santos&lt;/strong&gt;, Analista de Segurança da Informação."
-             data-en="Hi! I'm &lt;strong&gt;Carlos Santos&lt;/strong&gt;, Information Security Analyst.">
-            Olá! Eu sou <strong>Carlos Santos</strong>, Analista de Segurança da Informação.
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="topo">
+    <div class="container nav-wrap">
+      <a href="#inicio" class="brand" aria-label="Início">
+        <span class="brand-mark">CE</span>
+        <span class="brand-name">Carlos Eduardo Santos</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#certificacoes">Certificações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn-ghost btn-sm nav-github" href="https://github.com/Cadush" target="_blank" rel="noopener">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 01 HERO ===== -->
+    <section class="hero" id="inicio">
+      <div class="hero-stripes" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Cybersecurity &nbsp;•&nbsp; AppSec &nbsp;•&nbsp; Cloud Security</p>
+          <h1>Carlos Eduardo <span class="accent">Santos</span></h1>
+          <p class="role">Analista de Segurança da Informação</p>
+          <p class="lead">
+            Desenvolvendo soluções de segurança, automação e proteção de ambientes digitais.
+            Atuação em segurança ofensiva, engenharia de segurança, cloud security e integração de tecnologias.
           </p>
-          <p class="typing" style="margin-top:16px;"
-             data-text="&lt;strong&gt;Experiência:&lt;/strong&gt;"
-             data-en="&lt;strong&gt;Experience:&lt;/strong&gt;">
-            <strong>Experiência:</strong>
+          <div class="cta-row">
+            <a class="btn-primary" href="#projetos">Ver projetos
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn-ghost" href="https://www.linkedin.com/in/cadush/" target="_blank" rel="noopener">LinkedIn
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <img src="assets/eduardo.png" alt="Foto de Carlos Eduardo Santos" width="628" height="552" />
+          <blockquote class="hero-quote">
+            Segurança não é um produto,<br />é um processo contínuo.
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 02 SOBRE + COMPETÊNCIAS ===== -->
+    <section class="section" id="sobre">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="section-kicker">01 · Sobre</p>
+          <h2>Sobre <span class="accent">mim</span></h2>
+          <p class="body-text">
+            Atuo na área de Segurança da Informação, com experiência em SOC, red team, pentest,
+            AppSec e Cloud Security. Minha jornada inclui projetos de grande impacto, automação de
+            processos e participação ativa em iniciativas de segurança em ambientes corporativos.
           </p>
-          <ul style="display:inline-block; text-align:left; margin:8px auto;">
-            <li class="typing" data-text="Identificação, análise e mitigação de vulnerabilidades" data-en="Vulnerability identification, analysis, and mitigation">Identificação, análise e mitigação de vulnerabilidades</li>
-            <li class="typing" data-text="Investigação judicial com OSINT" data-en="Forensic investigations using OSINT">Investigação judicial com OSINT</li>
-            <li class="typing" data-text="Avaliação de vulnerabilidades em redes e sistemas" data-en="Network and system vulnerability assessment">Avaliação de vulnerabilidades em redes e sistemas</li>
-            <li class="typing" data-text="Administração de servidores Linux e Windows" data-en="Linux and Windows server administration">Administração de servidores Linux e Windows</li>
-            <li class="typing" data-text="Pentest Black Box e Gray Box em web, APIs e AWS" data-en="Black Box and Gray Box pentests on web, APIs and AWS">Pentest Black Box e Gray Box em web, APIs e AWS</li>
-            <li class="typing" data-text="SIEM Wazuh na AWS: 4.500+ regras e 28 técnicas MITRE ATT&amp;CK" data-en="Wazuh SIEM on AWS: 4,500+ rules and 28 MITRE ATT&amp;CK techniques">SIEM Wazuh na AWS: 4.500+ regras e 28 técnicas MITRE ATT&amp;CK</li>
-            <li class="typing" data-text="Automação SOAR (Shuffle + TheHive + Cortex) com bloqueio de IPs" data-en="SOAR automation (Shuffle + TheHive + Cortex) with IP blocking">Automação SOAR (Shuffle + TheHive + Cortex) com bloqueio de IPs</li>
-            <li class="typing" data-text="Zero Trust / SSE / ZTNA: Netskope, Fortigate, Microsoft" data-en="Zero Trust / SSE / ZTNA: Netskope, Fortigate, Microsoft">Zero Trust / SSE / ZTNA: Netskope, Fortigate, Microsoft</li>
-            <li class="typing" data-text="Engenharia reversa e análise de malware" data-en="Reverse engineering and malware analysis">Engenharia reversa e análise de malware</li>
-            <li class="typing" data-text="Governança: Comitê de Segurança, políticas e standards" data-en="Governance: Security Committee, policies and standards">Governança: Comitê de Segurança, políticas e standards</li>
-          </ul>
-          <ul style="list-style:none; padding-left:0; margin-top:12px;">
-            <li class="typing" data-text="Atualmente: Analista de Segurança da Informação @ Catálise" data-en="Currently: Information Security Analyst @ Catálise">Atualmente: Analista de Segurança da Informação @ Catálise</li>
-            <li class="typing" data-text="Formação: Segurança da Informação — Uniasselvi (2027)" data-en="Education: Information Security — Uniasselvi (2027)">Formação: Segurança da Informação — Uniasselvi (2027)</li>
-            <li class="typing" data-text="Aprendendo: LPI 101 | CC ISC² | CRTA" data-en="Learning: LPI 101 | CC ISC² | CRTA">Aprendendo: LPI 101 | CC ISC² | CRTA</li>
-            <li class="typing" data-text="Pergunte sobre: Pentest, AppSec, SIEM/SOAR, Cloud Security" data-en="Ask me about: Pentest, AppSec, SIEM/SOAR, Cloud Security">Pergunte sobre: Pentest, AppSec, SIEM/SOAR, Cloud Security</li>
-            <li class="typing"
-                data-text="Contato: &lt;a href='https://www.linkedin.com/in/cadush/' target='_blank'&gt;LinkedIn&lt;/a&gt;"
-                data-en="Contact: &lt;a href='https://www.linkedin.com/in/cadush/' target='_blank'&gt;LinkedIn&lt;/a&gt;">
-              Contato: <a href="https://www.linkedin.com/in/cadush/" target="_blank">LinkedIn</a>
+          <p class="body-text">
+            Busco evoluir constantemente, unindo conhecimento técnico, disciplina e visão estratégica
+            para enfrentar os desafios da cibersegurança moderna.
+          </p>
+
+          <ul class="pillars">
+            <li>
+              <strong>Cybersecurity Engineering</strong>
+              <span>Capacidade técnica e visão de engenharia</span>
+            </li>
+            <li>
+              <strong>Security Architecture</strong>
+              <span>Desenhar e implementar controles</span>
+            </li>
+            <li>
+              <strong>Security Automation &amp; AppSec</strong>
+              <span>Desenvolver soluções e automatizar processos</span>
             </li>
           </ul>
+
+          <a class="btn-ghost" href="#trajetoria">Conheça minha trajetória
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
         </div>
-      </section>
 
-      <!-- Technologies -->
-      <section>
-        <h2 class="glitch" data-text="Tecnologias" data-en="Technologies">Tecnologias</h2>
-        <div class="badges" id="tech-badges"></div>
-      </section>
+        <div class="reveal">
+          <p class="section-kicker">Competências</p>
+          <h3 class="sub-title">Minhas <span class="accent">competências</span></h3>
+          <div class="skill-grid">
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>Pentest &amp; Red Team</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 18 18z"/></svg>
+              <span>Cloud Security (AWS)</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span>AppSec &amp; DevSecOps</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 10l3-2 2 2 4-3"/></svg>
+              <span>SIEM / SOAR (Wazuh)</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg>
+              <span>Redes &amp; Zero Trust</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+              <span>Engenharia Reversa</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+              <span>Microsoft Security</span>
+            </article>
+            <article class="skill-card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+              <span>Automação (Python, Bash)</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <!-- Certifications -->
-      <section>
-        <h2 class="glitch" data-text="Certificações" data-en="Certifications">Certificações</h2>
-        <p style="text-align:center; margin-bottom:15px;">
-          <a href="https://www.linkedin.com/in/cadush/details/certifications/" target="_blank"
-             style="color:var(--neon); text-decoration:none; font-weight:bold;"
-             data-text="Ver todas no LinkedIn" data-en="View all on LinkedIn">Ver todas no LinkedIn</a>
-        </p>
-        <div class="badges" id="cert-badges"></div>
-        <div style="columns:2; column-gap:20px;">
-          <ul style="padding-left:20px;">
+    <!-- ===== 03 TRAJETÓRIA ===== -->
+    <section class="section section-alt" id="trajetoria">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-kicker">02 · Trajetória</p>
+          <h2>Minha <span class="accent">trajetória</span></h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="period">2026 – Atual</p>
+            <h3>Catálise Investimentos</h3>
+            <p class="role-line">Security Analyst</p>
+            <p class="desc">Implementação de SOC, Netskope ZTNA, AppSec e governança de segurança.</p>
+            <ul class="tags">
+              <li>SOC</li><li>Netskope</li><li>AppSec</li><li>Microsoft Security</li>
+            </ul>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="period">2025 – 2026</p>
+            <h3>Econet Editora</h3>
+            <p class="role-line">Analista de Segurança da Informação Jr → Pleno</p>
+            <ul class="desc-list">
+              <li>Pentests no portal institucional, na infraestrutura AWS e nas APIs corporativas, com priorização de correções por criticidade.</li>
+              <li>Governança de segurança: Comitê de Segurança, políticas, standards, procedimentos e arquitetura de segurança.</li>
+              <li>Gestão centralizada de credenciais, com controle de acesso por perfil e rastreabilidade.</li>
+              <li>SIEM Wazuh 4.14.3 na AWS: 4.515 regras nativas, 117 customizadas, 26 agentes e cobertura de 28 técnicas MITRE ATT&amp;CK.</li>
+              <li>SOAR com Shuffle: bloqueio automático de IPs maliciosos (AbuseIPDB, VirusTotal, AWS WAF, Fail2Ban) e quarentena de e-mails.</li>
+              <li>Monitoramento com Zabbix (on-premises e cloud) e dashboard de telefonia Asterisk/SIP.</li>
+              <li>Ferramenta desenvolvida: <a href="https://github.com/Cadush/SECops" target="_blank" rel="noopener">SECops</a>, para revisão segura de código.</li>
+            </ul>
+            <ul class="tags">
+              <li>Pentest</li><li>Wazuh</li><li>SOAR</li><li>Zabbix</li><li>MITRE ATT&amp;CK</li>
+            </ul>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <p class="period">Previsão: 2027</p>
+            <h3>Graduação em Segurança da Informação</h3>
+            <p class="role-line">Uniasselvi · Em andamento</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 04 PROJETOS ===== -->
+    <section class="section" id="projetos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">03 · Projetos e engenharia</p>
+            <h2>Meus <span class="accent">projetos</span></h2>
+            <p class="body-text narrow">
+              Cada projeto tem um resumo executivo e, no detalhe, a engenharia por trás dele.
+            </p>
+          </div>
+          <a class="link-accent" href="https://github.com/Cadush" target="_blank" rel="noopener">Ver todos no GitHub →</a>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>SECops — AppSec SecOps</h3>
+            <p class="desc">Orquestra mais de 20 ferramentas open source de segurança para analisar um repositório inteiro com um único comando: secrets, vulnerabilidades, dependências, containers, IaC e aplicações web. Um relatório HTML prioriza os achados por risco.</p>
+            <details class="tech">
+              <summary>Detalhes técnicos</summary>
+              <dl>
+                <dt>Problema</dt><dd>Análise de segurança feita ferramenta por ferramenta, com resultados dispersos, duplicados e muitos falsos positivos.</dd>
+                <dt>Solução</dt><dd>Pipeline de 7 camadas: Secrets (Gitleaks, TruffleHog, 2MS, Kingfisher), SAST (Semgrep, Bandit, Gosec, SpotBugs + FindSecBugs, Brakeman), SCA (Trivy, Grype, Syft, OSV-Scanner, retire.js), Container (Hadolint, Dockle, Trivy), IaC (Checkov, KICS), DAST (Feroxbuster, OWASP ZAP, Nuclei, Nikto, sqlmap) e Quality (SonarQube).</dd>
+                <dt>Triagem</dt><dd>Agrupa ocorrências duplicadas entre ferramentas, pondera pela superfície exposta e pela confiança da regra, gera score de risco 0–100 com prioridade P1–P4 e aplica uma baseline de falsos positivos já triados.</dd>
+                <dt>Relatório</dt><dd>Visão executiva, visão OWASP Top 10 (A01–A10:2021 mapeados por CWE e tags), aba de Laravel, saídas em HTML e JSON, e importação no DefectDojo para acompanhamento ao longo do tempo.</dd>
+                <dt>Engenharia</dt><dd>Bash, Docker (imagem única ou ferramentas separadas), Make, Ollama para documentação de código legado, Vault e SOPS para segredos, Terraform para deploy em EC2.</dd>
+              </dl>
+            </details>
+            <div class="project-links">
+              <a href="https://github.com/Cadush/SECops" target="_blank" rel="noopener">Repositório no GitHub →</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+            </div>
+            <h3>Dump_Memory (memacq)</h3>
+            <p class="desc">Ferramenta forense para aquisição de memória RAM em Linux, em Go puro e sem dependências externas. Gera imagem com hash de custódia, índice de segmentos e relatório pronto para resposta a incidentes.</p>
+            <details class="tech">
+              <summary>Detalhes técnicos</summary>
+              <dl>
+                <dt>Problema</dt><dd>Adquirir memória de forma íntegra, com evidência verificável e documentada, mesmo quando partes do espaço de endereçamento não podem ser lidas sequencialmente.</dd>
+                <dt>Solução</dt><dd>Leitura de /proc/&lt;pid&gt;/maps com pread() em cada região mapeada, e aquisição física por LiME, AVML, /proc/kcore ou /dev/mem, em ordem de qualidade, com detecção de truncagem.</dd>
+                <dt>Integridade</dt><dd>SHA-256 calculado durante a aquisição, em dois valores: hash da imagem (custódia) e hash do arquivo comprimido (validável com sha256sum -c). Processo-alvo congelado com SIGSTOP durante o dump.</dd>
+                <dt>Desempenho</dt><dd>Compressão gzip paralela com membros concatenáveis: 1,6 GiB caiu de 50,7 s para 23,0 s com 4 threads, ao custo de 0,11% de tamanho. Sincronização e descarte de page cache a cada 64 MiB para não expulsar a própria evidência.</dd>
+                <dt>Segurança operacional</dt><dd>Upload com retry e retomada por offset, digest no cabeçalho X-Content-SHA256, URL pré-assinada redigida em logs, permissões 0600 nos dumps e 0700 no diretório.</dd>
+                <dt>Engenharia</dt><dd>Go, Linux (/proc, /dev/mem, kcore), LiME e AVML como métodos externos opcionais.</dd>
+              </dl>
+            </details>
+            <div class="project-links">
+              <a href="https://github.com/Cadush/Dump_Memory" target="_blank" rel="noopener">Repositório no GitHub →</a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/></svg>
+            </div>
+            <h3>Programa de DevSecOps e AppSec</h3>
+            <p class="desc">Modelo operacional que integra segurança a todo o ciclo de vida do software, da concepção à operação e resposta a incidentes. Proposta v0.1 para validação com as equipes.</p>
+            <details class="tech">
+              <summary>Detalhes técnicos</summary>
+              <dl>
+                <dt>Problema</dt><dd>Segurança costuma entrar no fim do projeto, sem papéis definidos, critérios de severidade nem gates claros.</dd>
+                <dt>Solução</dt><dd>Quatro pilares: governança (papéis, políticas e exceções com prazo de validade), DevSecOps (inventário e criticidade por produto, linha de base para repositórios), AppSec (modelagem de ameaças com STRIDE, Security Champions e provas de conceito controladas) e operação (SLA por severidade, retestes e indicadores).</dd>
+                <dt>Gates</dt><dd>Secret scanning no pre-commit; SAST, SCA e IaC em pull requests; container scanning e SBOM no build; DAST e testes de API em homologação; checklist no release. Todos começam em modo alerta e só bloqueiam após calibração.</dd>
+                <dt>Métricas</dt><dd>MTTR por severidade, cumprimento de SLA, cobertura de pipelines, recorrência por CWE e exceções vencidas.</dd>
+                <dt>Referenciais</dt><dd>OWASP SAMM, ASVS, DevSecOps Guideline e Top 10, NIST SSDF (SP 800-218), SLSA, ISO/IEC 27001 e 27002.</dd>
+              </dl>
+            </details>
+          </article>
+        </div>
+
+        <div class="other-projects reveal">
+          <p class="other-title">Outros projetos no GitHub</p>
+          <ul>
+            <li><a href="https://github.com/Cadush/LFIHUNTER" target="_blank" rel="noopener">LFIHUNTER</a> — detecção e validação de LFI com foco em evidências e redução de falsos positivos.</li>
+            <li><a href="https://github.com/Cadush/Fail2ban-Monitor" target="_blank" rel="noopener">Fail2ban-Monitor</a> — painel em tempo real para o Fail2Ban, com gestão de bans pelo terminal.</li>
+            <li><a href="https://github.com/Cadush/SCAN_REDE" target="_blank" rel="noopener">SCAN_REDE</a> — script Bash para escaneamento de redes locais.</li>
+            <li><a href="https://github.com/Cadush/Calculadora_Redes" target="_blank" rel="noopener">Calculadora_Redes</a> — calculadora de sub-redes IPv4 com interface Rich no terminal.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 05 CREDIBILIDADE E CONTATO ===== -->
+    <section class="section section-alt" id="certificacoes">
+      <div class="container two-col">
+        <div class="reveal">
+          <p class="section-kicker">04 · Credibilidade</p>
+          <h2>Certificações</h2>
+          <ul class="cert-list">
             <li>Fortinet: NSE 1, 2 e 3</li>
             <li>Fortinet: FCP - FortiSIEM 7.2 Analyst</li>
             <li>Fortinet: FCP - FortiSOAR 7.3 Administrator</li>
             <li>Cyber Warfare: Multi-Cloud Blue Team Analyst</li>
             <li>Cyber Warfare: Multi-Cloud Red Team Analyst</li>
-          </ul>
-          <ul style="padding-left:20px;">
             <li>Cyber Warfare: Certified Red Team Analyst</li>
             <li>Cisco: Analista de Segurança Jr</li>
             <li>Cisco: Ethical Hacker</li>
@@ -288,250 +305,33 @@
             <li>SkillFront: ISO/IEC 27001:2022</li>
           </ul>
         </div>
-      </section>
 
-      <!-- Projects -->
-      <section>
-        <h2 class="glitch" data-text="Projetos" data-en="Projects">Projetos</h2>
-        <div class="project-item">
-          <a href="https://github.com/Cadush/Calculadora_Redes" target="_blank">
-            Calculadora_Redes
-            <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="project-badge">
-          </a>
-          <br>
-          <span class="typing"
-                data-text="Calculadora de sub-redes IPv4 com interface Rich no terminal."
-                data-en="IPv4 subnet calculator with Rich terminal interface.">
-            Calculadora de sub-redes IPv4 com interface Rich no terminal.
-          </span>
+        <div class="reveal" id="contato">
+          <p class="section-kicker">05 · Contato</p>
+          <h2>Vamos <span class="accent">conversar?</span></h2>
+          <p class="body-text">
+            Estou aberto a novas oportunidades, projetos desafiadores e conexões na área de Cybersecurity.
+          </p>
+          <div class="contact-links">
+            <a class="btn-primary" href="https://www.linkedin.com/in/cadush/" target="_blank" rel="noopener">LinkedIn
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn-ghost" href="https://github.com/Cadush" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn-ghost" href="https://tryhackme.com/p/c.sh" target="_blank" rel="noopener">TryHackMe</a>
+          </div>
         </div>
-        <div class="project-item">
-          <a href="https://github.com/Cadush/SCAN_REDE" target="_blank">
-            SCAN_REDE
-            <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="project-badge">
-          </a>
-          <br>
-          <span data-text="Script Bash para escaneamento de redes locais." data-en="Bash script for local network scanning.">Script Bash para escaneamento de redes locais.</span>
-        </div>
-        <div class="project-item">
-          <a href="https://github.com/Cadush/LFIHUNTER" target="_blank">
-            LFIHUNTER
-            <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"
-                alt="GitHub"
-                class="project-badge">
-          </a>
-          <br>
-          <span class="typing"
-                data-text="Ferramenta em Python para detecção e validação de vulnerabilidades de LFI (Local File Inclusion) com foco em evidências claras e redução de falsos positivos."
-                data-en="Python-based tool to detect and validate LFI (Local File Inclusion) vulnerabilities with a focus on clear evidence and reduced false positives.">
-            Ferramenta em Python para detecção e validação de vulnerabilidades de LFI (Local File Inclusion) com foco em evidências claras e redução de falsos positivos.
-          </span>
-        </div>
-        <div class="project-item">
-          <a href="https://github.com/Cadush/Fail2ban-Monitor" target="_blank">
-            Fail2ban-Monitor
-            <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="project-badge">
-          </a>
-          <br>
-          <span
-                data-text="Painel de monitoramento em tempo real para o Fail2Ban — exibe IPs banidos, detecta padrões de ataque e permite gerenciar bans diretamente pelo terminal."
-                data-en="Real-time monitoring dashboard for Fail2Ban — displays banned IPs, detects attack patterns and allows managing bans directly from the terminal.">
-            Painel de monitoramento em tempo real para o Fail2Ban — exibe IPs banidos, detecta padrões de ataque e permite gerenciar bans diretamente pelo terminal.
-          </span>
-        </div>
-        <div class="project-item">
-          <a href="https://github.com/Cadush/SECops" target="_blank">
-            SECops
-            <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="project-badge">
-          </a>
-          <br>
-          <span
-                data-text="APPSEC-SECops Automation — orquestração de SAST, SCA, secrets scanning, container security, DAST e vulnerability management em um único pipeline."
-                data-en="APPSEC-SECops Automation — orchestrates SAST, SCA, secrets scanning, container security, DAST and vulnerability management in a single pipeline.">
-            APPSEC-SECops Automation — orquestração de SAST, SCA, secrets scanning, container security, DAST e vulnerability management em um único pipeline.
-          </span>
-        </div>
-        <div class="project-item">
-          <a href="https://github.com/Cadush/Dump_Memory" target="_blank">
-            Dump_Memory
-            <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="project-badge">
-          </a>
-          <br>
-          <span class="typing"
-                data-text="Ferramenta forense em Go para aquisição de dumps de memória em sistemas Linux sem dependências externas — gera imagens comprimidas, hashes de custódia, índices de segmentos e relatórios detalhados."
-                data-en="Go-based forensic tool for acquiring memory dumps on Linux systems with no external dependencies — produces compressed images, custody hashes, segment indices, and detailed reports.">
-            Ferramenta forense em Go para aquisição de dumps de memória em sistemas Linux sem dependências externas — gera imagens comprimidas, hashes de custódia, índices de segmentos e relatórios detalhados.
-          </span>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section>
-        <h2 class="glitch" data-text="Skills" data-en="Skills">Skills</h2>
-        <div style="columns:2; column-gap:20px;">
-          <ul style="padding-left:20px;">
-            <li>Linux / Windows Server</li>
-            <li>Shell Script / PowerShell / Python / Golang</li>
-            <li>Firewall: pfSense, Fortinet, Sophos</li>
-            <li>WAF: FortiWeb 400F</li>
-            <li>IDS/IPS: Suricata, Snort, FortiGuard IPS</li>
-            <li>SIEM: Wazuh, Splunk, Sentinel</li>
-            <li>SOAR: TheHive + Cortex, Shuffle</li>
-            <li>EDR: Velociraptor, CrowdStrike, Kaspersky</li>
-          </ul>
-          <ul style="padding-left:20px;">
-            <li>Zero Trust / SSE / ZTNA: Netskope</li>
-            <li>Cloud Security: AWS, Fortigate Security HUB</li>
-            <li>IAM / Microsoft Security</li>
-            <li>AppSec: SAST, SCA, DAST, Secrets, Containers</li>
-            <li>Vuln Mgmt: OpenVAS, PingCastle</li>
-            <li>Backup: OneDrive, rsync</li>
-            <li>Monitoramento: Zabbix, Grafana</li>
-            <li>Virtualização: VMware, Proxmox</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- TryHackMe -->
-      <section>
-        <h2 class="glitch" data-text="TryHackMe" data-en="TryHackMe">TryHackMe</h2>
-        <div style="display:flex; justify-content:center; margin:20px 0;">
-          <a href="https://tryhackme.com/p/c.sh" target="_blank" style="text-decoration:none; width:100%; max-width:380px;">
-            <img id="tryhackme-img" src="https://tryhackme-badges.s3.amazonaws.com/c.sh.png" alt="TryHackMe Badge" style="max-width:380px; width:100%; border-radius:12px; border:2px solid var(--neon); box-shadow:0 0 20px rgba(0,255,0,0.4); transition:all 0.4s ease; animation:scan-badge 3s linear infinite;" onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 30px rgba(0,255,0,0.7)'" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 20px rgba(0,255,0,0.4)'"/>
-          </a>
-        </div>
-        <p style="text-align:center; color:#8b949e; font-size:0.9rem;">
-          <a href="https://tryhackme.com/p/c.sh" target="_blank" style="color:var(--accent);" data-text="Ver perfil completo no TryHackMe" data-en="View full profile on TryHackMe">Ver perfil completo no TryHackMe</a>
-        </p>
-      </section>
-
-      <style>
-        @keyframes scan-badge {
-          0% { box-shadow: 0 0 20px rgba(0,255,0,0.4), 0 0 0 0 rgba(0,255,0,0.7); }
-          50% { box-shadow: 0 0 25px rgba(0,255,0,0.5), 0 0 0 10px rgba(0,255,0,0); }
-          100% { box-shadow: 0 0 20px rgba(0,255,0,0.4), 0 0 0 0 rgba(0,255,0,0); }
-        }
-      </style>
-
-      <div class="terminal-input">
-        <span style="color:var(--neon)">root@cadush:~$ </span>
-        <span id="input"></span><span id="cursor">_</span>
       </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>Carlos Eduardo Santos &nbsp;•&nbsp; Segurança da Informação</p>
+      <p class="footer-tags">Build &nbsp;•&nbsp; Secure &nbsp;•&nbsp; Evolve &nbsp;•&nbsp; © 2026</p>
     </div>
-    <footer>
-      <p id="footer-text">
-        Carlos Eduardo © 2026 | <span data-text="Digite &lt;code&gt;help&lt;/code&gt; para comandos" data-en="Type &lt;code&gt;help&lt;/code&gt; for commands">Digite <code>help</code> para comandos</span> | <code>thm</code> <span data-text="para ver stats" data-en="to view stats">para ver stats</span>
-      </p>
-    </footer>
-  </div>
+  </footer>
 
-  <script>
-    // === MATRIX RAIN ===
-    const canvas = document.getElementById('matrix');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-    const matrix = "01"; const fontSize = 14;
-    const columns = canvas.width / fontSize; const drops = [];
-    for (let i = 0; i < columns; i++) drops[i] = 1;
-    function draw() {
-      ctx.fillStyle = 'rgba(13,17,23,0.05)'; ctx.fillRect(0,0,canvas.width,canvas.height);
-      ctx.fillStyle = '#0f0'; ctx.font = fontSize + 'px monospace';
-      for (let i = 0; i < drops.length; i++) {
-        const text = matrix[Math.floor(Math.random()*2)];
-        ctx.fillText(text, i*fontSize, drops[i]*fontSize);
-        if (drops[i]*fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      }
-    }
-    setInterval(draw, 35);
-    window.addEventListener('resize', () => { canvas.width = innerWidth; canvas.height = innerHeight; });
-
-    // === BADGES FUNCTIONS ===
-    function getColor(name) {
-      const colors = { "Bash": "4EAA25", "Linux": "FCC624", "Suricata": "FF0000", "Metasploit": "00ADEF", "Hashcat": "1ABC9C", "Kaspersky": "0C75D5", "Docker": "2496ED", "Nmap": "238636", "dirb": "FF6A00", "netcat": "1F8ACB", "SSH": "007ACC", "pfSense": "FF0033", "iptables": "CC0000", "FortiGate": "EE3124", "FortiWeb 400F": "EE3124", "Python": "3776AB", "Snort": "F80000", "Fail2ban": "8B0000", "AWS Security": "FF9900", "Go": "00ADD8", "Wazuh": "3595D6", "Splunk": "000000", "Microsoft Sentinel": "0078D4", "TheHive": "F2B33D", "Shuffle": "F86A3E", "Velociraptor": "5C2D91", "CrowdStrike": "FC0000", "Netskope": "00A3E0", "Zabbix": "D40000", "OpenVAS": "66C430" };
-      return colors[name] || "8B949E";
-    }
-    function getLogo(name) {
-      const logos = { "Bash": "gnu-bash", "Linux": "linux", "Suricata": "suricata", "Metasploit": "metasploit", "Docker": "docker", "Nmap": "nmap", "SSH": "openssh", "FortiGate": "fortinet", "FortiWeb 400F": "fortinet", "Python": "python", "Snort": "snort", "Fail2ban": "linux", "AWS Security": "amazonaws", "Go": "go", "Wazuh": "wazuh", "Splunk": "splunk", "Microsoft Sentinel": "microsoft", "CrowdStrike": "crowdstrike", "Zabbix": "zabbix" };
-      return logos[name] || "circle";
-    }
-    function getCertLogo(name) {
-      const logos = { "IBSEC": "ibm", "Linux Foundation": "linuxfoundation", "Cisco": "cisco", "Fortinet": "fortinet", "EC-Council": "eccouncil", "Cybrary": "cybrary" };
-      return logos[name] || "graduation-cap";
-    }
-    function createBadge(src, alt, url) {
-      const link = document.createElement('a');
-      link.href = url; link.target = "_blank"; link.rel = "noopener"; link.title = `Docs: ${alt}`;
-      const img = new Image(); img.src = src; img.alt = alt; img.loading = "lazy";
-      link.appendChild(img); return link;
-    }
-
-    // === BADGES DATA ===
-    const techDocs = { "Bash": "https://www.gnu.org/software/bash/manual/", "Linux": "https://www.kernel.org/", "Suricata": "https://suricata.io/documentation/", "Metasploit": "https://docs.metasploit.com/", "Hashcat": "https://hashcat.net/wiki/", "Kaspersky": "https://www.kaspersky.com/enterprise-security/wiki", "Docker": "https://docs.docker.com/", "Nmap": "https://nmap.org/book/man.html", "dirb": "https://github.com/v0re/dirb", "netcat": "https://nmap.org/ncat/guide/index.html", "SSH": "https://www.openssh.com/manual.html", "pfSense": "https://docs.netgate.com/pfsense/en/latest/", "iptables": "https://www.netfilter.org/documentation/", "FortiGate": "https://docs.fortinet.com/product/fortigate/", "FortiWeb 400F": "https://docs.fortinet.com/product/fortiweb/", "Python": "https://docs.python.org/3/", "Snort": "https://www.snort.org/documents", "Fail2ban": "https://www.fail2ban.org/wiki/index.php/Main_Page", "AWS Security": "https://aws.amazon.com/security/", "Go": "https://go.dev/doc/", "Wazuh": "https://documentation.wazuh.com/", "Splunk": "https://docs.splunk.com/", "Microsoft Sentinel": "https://learn.microsoft.com/azure/sentinel/", "TheHive": "https://docs.strangebee.com/", "Shuffle": "https://shuffler.io/docs", "Velociraptor": "https://docs.velociraptor.app/", "CrowdStrike": "https://www.crowdstrike.com/", "Netskope": "https://docs.netskope.com/", "Zabbix": "https://www.zabbix.com/documentation/current/", "OpenVAS": "https://greenbone.github.io/docs/latest/" };
-    const certDocs = { "IBSEC": "https://www.ibm.com/security", "Linux Foundation": "https://training.linuxfoundation.org/certification/", "Cisco": "https://www.cisco.com/c/en/us/training-events/training-certifications.html", "Fortinet": "https://training.fortinet.com/", "Skill Front": "https://www.skillfront.com/", "Cybrary": "https://www.cybrary.it/", "EC-Council": "https://www.eccouncil.org/", "The SecOps Group": "https://secops.group/", "Cyber Warfare": "https://www.cyberwarfare.live/" };
-
-    // === CREATE BADGES ===
-    const techContainer = document.getElementById('tech-badges');
-    const certContainer = document.getElementById('cert-badges');
-    Object.entries(techDocs).forEach(([name, url]) => {
-      const src = `https://img.shields.io/badge/${encodeURIComponent(name)}-${getColor(name)}?style=for-the-badge&logo=${getLogo(name)}&logoColor=white`;
-      techContainer.appendChild(createBadge(src, name, url));
-    });
-    Object.entries(certDocs).forEach(([name, url]) => {
-      const cleanName = name.replace(/ /g, "%20");
-      const src = `https://img.shields.io/badge/${cleanName}-000000?style=for-the-badge&logo=${getCertLogo(name)}&logoColor=white`;
-      certContainer.appendChild(createBadge(src, name, url));
-    });
-
-    // === LANGUAGE SWITCHER ===
-    let currentLang = 'pt';
-    const langSwitch = document.getElementById('langSwitch');
-    const translatable = document.querySelectorAll('[data-text], [data-en]');
-    function switchLanguage() {
-      currentLang = currentLang === 'pt' ? 'en' : 'pt';
-      langSwitch.textContent = currentLang === 'pt' ? 'EN' : 'PT';
-      translatable.forEach(el => {
-        const pt = el.getAttribute('data-text');
-        const en = el.getAttribute('data-en');
-        if (en) {
-          const html = currentLang === 'en' ? en : pt;
-          el.innerHTML = html.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-        }
-      });
-      document.getElementById('footer-text').innerHTML = `
-        Carlos Eduardo © 2026 |
-        <span>${currentLang === 'pt' ? 'Digite <code>help</code> para comandos' : 'Type <code>help</code> for commands'}</span> |
-        <code>thm</code>
-        <span>${currentLang === 'pt' ? 'para ver stats' : 'to view stats'}</span>
-      `;
-    }
-    langSwitch.addEventListener('click', switchLanguage);
-
-    // === TERMINAL ===
-    let input = '';
-    const inputEl = document.getElementById('input');
-    const helpMsg = { pt: 'Comandos: about, clear, hack, scan, certs, thm', en: 'Commands: about, clear, hack, scan, certs, thm' };
-    const hackMsg = { pt: 'Acessando mainframe... [OK]', en: 'Accessing mainframe... [OK]' };
-    const scanMsg = { pt: 'Scanning portfolio... [Vulnerabilidades: 0]', en: 'Scanning portfolio... [Vulnerabilities: 0]' };
-    document.addEventListener('keydown', e => {
-      if (e.ctrlKey && e.key === 'h') {
-        document.body.style.filter = 'invert(1) hue-rotate(180deg)';
-        setTimeout(() => document.body.style.filter = '', 800);
-      }
-      if (e.key === 'Enter') {
-        if (input === 'help') alert(helpMsg[currentLang]);
-        else if (input === 'hack') alert(hackMsg[currentLang]);
-        else if (input === 'clear') location.reload();
-        else if (input === 'scan') alert(scanMsg[currentLang]);
-        else if (input === 'certs') window.open('https://www.linkedin.com/in/cadush/details/certifications/', '_blank');
-        else if (input === 'thm') window.open('https://tryhackme.com/p/c.sh', '_blank');
-        input = ''; inputEl.textContent = '';
-      } else if (e.key === 'Backspace') {
-        input = input.slice(0, -1); inputEl.textContent = input;
-      } else if (e.key.length === 1) {
-        input += e.key; inputEl.textContent = input;
-      }
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
