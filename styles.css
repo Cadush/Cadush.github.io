@@ -240,7 +240,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
   position: relative; padding-left: 30px; font-size: 0.95rem; color: #d6dee6;
 }
 .cert-list li::before {
-  content: '✓'; position: absolute; left: 0; top: 0;
+  content: ''; position: absolute; left: 0; top: 0;
   width: 20px; height: 20px; border-radius: 50%;
   display: grid; place-items: center; font-size: 0.7rem; font-weight: 800;
   background: var(--green); color: #0b1016;
@@ -310,7 +310,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center;
   background: var(--bg);
-  animation: intro-out 2.2s ease 3.6s forwards;
+  animation: intro-out 2.2s ease 4.1s forwards;
 }
 .intro-word {
   display: inline-flex; align-items: baseline;
@@ -324,7 +324,7 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
   display: inline-block; color: var(--green);
   animation: intro-spin 1s cubic-bezier(0.6, 0.05, 0.3, 1) 2.3s both;
 }
-.intro-rest { position: relative; display: inline-block; }
+.intro-rest { position: relative; display: inline-block; max-width: 4.6em; animation: rest-out 0.5s ease 3.4s forwards; }
 .intro-rest .ghost { visibility: hidden; }
 .intro-rest .half { position: absolute; inset: 0; white-space: nowrap; }
 /* corte diagonal: de (0,100%) a (100%,0) */
@@ -341,3 +341,32 @@ h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
 @keyframes split-bottom { to { transform: translate(10px, 8px); } }
 @keyframes intro-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+@keyframes rest-out { to { opacity: 0; max-width: 0; } }
+
+/* ===== Logos e tecnologias (sem emojis) ===== */
+.logo-box { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; }
+.logo-box .logo { width: 28px; height: 28px; }
+.logo-box img + img { margin-left: -6px; }
+.mono {
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: 1px solid rgba(123, 199, 77, 0.5); border-radius: 8px;
+  color: var(--green); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em;
+}
+.stack-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+.stack-logos img { width: 26px; height: 26px; }
+.stack-chip {
+  padding: 4px 10px; border-radius: 999px; font-size: 0.78rem;
+  border: 1px solid rgba(123, 199, 77, 0.35); color: var(--green);
+}
+.tech-grid {
+  margin-top: 40px; display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+.tech-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+  font-size: 0.9rem; font-weight: 500;
+}
+.tech-logo { width: 22px; height: 22px; flex-shrink: 0; }
+.tech-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin: 0 7px; flex-shrink: 0; }
